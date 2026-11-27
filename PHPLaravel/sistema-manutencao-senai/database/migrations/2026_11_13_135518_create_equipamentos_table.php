@@ -18,7 +18,7 @@ return new class extends Migration
         $table->string('setor');
         $table->string('criticidade');
         $table->string('status');
-        $table->timestamps();
+        $table->timestamps();// carimbo de data e hora da crição da entidade no banco de dados
     });
 }
     /**

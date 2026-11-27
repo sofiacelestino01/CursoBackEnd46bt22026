@@ -18,7 +18,7 @@ return new class extends Migration
         $table->foreignId('equipamento_id')->constrained('equipamentos');
         $table->string('tipo');
         $table->string('prioridade');
-        $table->string('status');
+        $table->string('status')->default("ABERTA");
         $table->string('tecnico');
         $table->dateTime('data_abertura');
         $table->dateTime('prazo_limite');
