@@ -20,8 +20,8 @@ return new class extends Migration
         $table->string('prioridade');
         $table->string('status');
         $table->string('tecnico');
-        $table->date('data_abertura');
-        $table->date('prazo_limite');
+        $table->dateTime('data_abertura');
+        $table->dateTime('prazo_limite');
         $table->timestamps();
     });
 }
