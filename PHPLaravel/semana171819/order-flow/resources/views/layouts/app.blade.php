@@ -1,11 +1,11 @@
-<!DOCTYPE html>
-<html lang="pt-br">
 
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('titulo', 'Order Flow')</title>
+    <title>@yield('titulo') | Studio Flow</title>
 
     <style>
         * {
@@ -15,64 +15,85 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+            background: #f8f5f7;
             color: #333;
         }
 
         header {
-            background-color: #1e293b;
-            color: white;
-            padding: 20px;
+            background: #ffffff;
+            padding: 20px 40px;
+            border-bottom: 1px solid #eadfe7;
         }
 
         header h1 {
-            font-size: 24px;
+            color: #bd5b91;
+            font-size: 26px;
         }
 
         nav {
-            background-color: #334155;
-            padding: 15px;
+            background: #bd5b91;
+            padding: 15px 40px;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin-right: 20px;
+            font-weight: bold;
         }
 
         nav a:hover {
-            color: #38bdf8;
+            text-decoration: underline;
         }
 
         main {
-            padding: 30px;
-        }
-
-        .container {
             max-width: 1200px;
-            margin: auto;
+            margin: 30px auto;
+            padding: 0 20px;
+            min-height: 65vh;
         }
 
-        .card {
-            background-color: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-            margin-bottom: 20px;
-        }
-
-        button {
-            background-color: #2563eb;
+        button, .botao {
+            background: #bd5b91;
             color: white;
             border: none;
             padding: 10px 18px;
             border-radius: 6px;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
         }
 
-        button:hover {
-            background-color: #1d4ed8;
+        button:hover, .botao:hover {
+            background: #a3487b;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #f2e4ed;
         }
 
         footer {
@@ -80,30 +101,34 @@
             padding: 20px;
             color: #777;
         }
+
+        .alerta {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #f5e4ed;
+        }
     </style>
 </head>
 
 <body>
 
     <header>
-        <div class="container">
-            <h1>Order Flow</h1>
-            <p>Sistema de gerenciamento de pedidos</p>
-        </div>
+        <h1>Studio Flow</h1>
+        <p>Gestão de Pilates e Personal Trainer</p>
     </header>
 
     @include('partials.navbar')
 
     <main>
-        <div class="container">
-            @yield('conteudo')
-        </div>
+        @include('components.alerta')
+
+        @yield('conteudo')
     </main>
 
     <footer>
-        <p>Order Flow - Sistema de gerenciamento</p>
+        Studio Flow - Sistema de Gestão
     </footer>
 
 </body>
-
 </html>

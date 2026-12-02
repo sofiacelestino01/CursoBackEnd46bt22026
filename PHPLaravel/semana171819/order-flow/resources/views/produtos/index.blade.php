@@ -1,45 +1,83 @@
 @extends('layouts.app')
 
-@section('titulo', 'Produtos - Order Flow')
+@section('titulo', 'Produtos e serviços')
 
 @section('conteudo')
 
-    <div class="card">
+<div class="container">
+    <h1>Produtos e serviços</h1>
 
-        <h2>Produtos</h2>
+    @include('components.alerta')
 
-        <p>Gerenciamento de produtos do sistema Order Flow.</p>
+    <a href="{{ route('produtos.create') }}">Cadastrar novo item</a>
 
+    <form action="{{ route('produtos.index') }}" method="GET">
         <br>
+        <input type="text" name="busca"
+               placeholder="Pesquisar pelo nome"
+               value="{{ request('busca') }}">
 
-        <button type="button">
-            + Cadastrar Produto
-        </button>
+        <select name="tipo">
+            <option value="">Todos os tipos</option>
+            <option value="PRODUTO" @selected(request('tipo') === 'PRODUTO')>Produto</option>
+            <option value="SERVICO" @selected(request('tipo') === 'SERVICO')>Serviço</option>
+        </select>
 
-        <br><br>
+        <select name="status">
+            <option value="">Todos os status</option>
+            <option value="ATIVO" @selected(request('status') === 'ATIVO')>Ativo</option>
+            <option value="INATIVO" @selected(request('status') === 'INATIVO')>Inativo</option>
+        </select>
 
-        <table style="width: 100%; border-collapse: collapse;">
+        <button type="submit">Filtrar</button>
+        <a href="{{ route('produtos.index') }}">Limpar</a>
+    </form>
 
+    <br>
+
+    @if ($produtos->count() > 0)
+        <table border="1" cellpadding="10" width="100%">
             <thead>
-                <tr style="background-color: #e2e8f0;">
-                    <th style="padding: 12px;">Código</th>
-                    <th style="padding: 12px;">Nome</th>
-                    <th style="padding: 12px;">Categoria</th>
-                    <th style="padding: 12px;">Preço</th>
-                    <th style="padding: 12px;">Estoque</th>
+                <tr>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Tipo</th>
+                    <th>Preço</th>
+                    <th>Status</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
 
             <tbody>
-                <tr>
-                    <td colspan="5" style="padding: 15px; text-align: center;">
-                        Nenhum produto cadastrado.
-                    </td>
-                </tr>
+                @foreach ($produtos as $produto)
+                    <tr>
+                        <td>{{ $produto->nome }}</td>
+                        <td>{{ $produto->categoria->nome }}</td>
+                        <td>{{ $produto->tipo }}</td>
+                        <td>R$ {{ number_format((float) $produto->preco, 2, ',', '.') }}</td>
+                        <td>{{ $produto->status }}</td>
+                        <td>
+                            <a href="{{ route('produtos.show', $produto) }}">Ver</a>
+                            |
+                            <a href="{{ route('produtos.edit', $produto) }}">Editar</a>
+                            |
+                            <form action="{{ route('produtos.destroy', $produto) }}"
+                                  method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
             </tbody>
-
         </table>
 
-    </div>
+        <br>
+        {{ $produtos->links() }}
+    @else
+        <p>Nenhum produto ou serviço encontrado.</p>
+    @endif
+</div>
 
 @endsection

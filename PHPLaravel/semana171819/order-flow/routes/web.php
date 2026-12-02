@@ -1,6 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AlunoController;
+use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\AgendamentoController;
 
 Route::get('/', function () {
     return view('dashboard.index');
@@ -8,16 +12,9 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return view('dashboard.index');
-});
+})->name('dashboard');
 
-Route::get('/produtos', function () {
-    return view('produtos.index');
-});
-
-Route::get('/clientes', function () {
-    return view('clientes.index');
-});
-
-Route::get('/pedidos', function () {
-    return view('pedidos.index');
-});
+Route::resource('alunos', AlunoController::class);
+Route::resource('categorias', CategoriaController::class);
+Route::resource('produtos', ProdutoController::class);
+Route::resource('agendamentos', AgendamentoController::class);
